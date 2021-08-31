@@ -16,11 +16,13 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
 
 - Structure of input data: 
   - a dataset with
+    - identifier of the record
     - start and end date of each record
     - start date of each intermediate interval
 
 ## Parameters
   - **dataset (str)**: name of the data.table input dataset
+  - **id (str)**: name of the variable containing the identifier of the record
   - **start_date (str)**: name of the variable containing the start date of record; the variable must be a date variable
   - **end_date (str)**: name of the variable containing the end date of record; the variable must be a date variable
   - **start_intervals (list of strings)**: list of variable names, each containing a date
