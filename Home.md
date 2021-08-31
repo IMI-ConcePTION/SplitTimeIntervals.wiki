@@ -1,0 +1,62 @@
+# SplitTimeIntervals
+
+## Context
+
+SplitTimeIntervals is meant to be used in studies where the observation periods of subjects must be split in intervals, for instance in pregnancy studies when pregnancies must be split in trimesters 
+
+## Purpose
+SplitTimeIntervals takes as input a dataset with a start date and an end date, and multiple intervals in between. The outut is a dataset where each original record is split in as many records as the intermediate dates, plus one. 
+
+------XXXXX°°°°°°     -----> ------
+                             XXXXX
+                             °°°°°° 
+
+
+## Input
+
+- Structure of input data: 
+  - a dataset with
+    - start and end date of each record
+    - start date of each intermediate interval
+
+## Parameters
+  - **dataset (str)**: name of the data.table input dataset
+  - **start_date (str)**: name of the variable containing the start date of record; the variable must be a date variable
+  - **end_date (str)**: name of the variable containing the end date of record; the variable must be a date variable
+  - **start_intervals (list of strings)**: list of variable names, each containing a date
+  - **label_of_split_records (list of strings)**: list of labels that each new record will contain 
+  - **labelvar (str)**: name of the variable containing the labels of the new records
+  - **include_end (bool)**: (optional) default FALSE: if TRUE, the date of the 'start_interval' is included in the previous interval, instead of being inlcuded in the new one
+
+##	Action
+- Reshape the original dataset 
+
+##	Structure of output
+-  
+
+## Example
+
+- Input: **dataset**
+
+
+```
+output_dataset <- CreatePersonTime(Dataset=”dataset”,
+                                   Dataset_events=”dataset_events”,
+                                   Person_id=”person_id”, 
+                                   Start_date=”start”, 
+                                   End_date=”end”, 
+                                   Start_study_time=”2015-01-01”,
+                                   End_study_time=”2019-12-31”,
+                                   Name_event=”name_event”,
+                                   Date_event=”date_event”,
+                                   Strata=c(“gender”),
+                                   Increment=”year”,
+                                   Birth_date=”dob”,
+                                   Agebands=c(0,18,45,65),
+                                   Aggregate=FALSE
+                                   )
+```
+
+## Other examples
+
+See other examples in the code tab at 
