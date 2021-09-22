@@ -59,21 +59,14 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
 | 2         | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
 | 2         | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
 ```
-output_dataset <- CreatePersonTime(Dataset=”dataset”,
-                                   Dataset_events=”dataset_events”,
-                                   Person_id=”person_id”, 
-                                   Start_date=”start”, 
-                                   End_date=”end”, 
-                                   Start_study_time=”2015-01-01”,
-                                   End_study_time=”2019-12-31”,
-                                   Name_event=”name_event”,
-                                   Date_event=”date_event”,
-                                   Strata=c(“gender”),
-                                   Increment=”year”,
-                                   Birth_date=”dob”,
-                                   Agebands=c(0,18,45,65),
-                                   Aggregate=FALSE
-                                   )
+DT_splitted <- SplitTimeIntervals(dataset = name_of_dataset,
+                                  id_SplitTimeIntervals = "person_identifier",
+                                  start_date = "start_date",
+                                  end_date = "end_date",
+                                  id_vars = c("age", "sex"),
+                                  start_intervals = list("intermediate_date") ,
+                                  label_of_split_records = c("first", "second"),
+                                  labelvar = "interval")
 ```
 
 ## Other examples
