@@ -36,13 +36,28 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
 - Reshape the original dataset 
 
 ##	Structure of output
--  
+ - a dataset with
+    - identifier of the record
+    - identifier of the interval
+    - start and end date of each interval
 
 ## Example
 
 - Input: **dataset**
 
+|id | start_date | end_date |intermediate_date|
+|---|------------|----------|-----------------|
+|1  |2020-01-01  |2020-06-30|   2020-03-01    |
+|2  |2015-03-05  |2018-07-02|   2017-04-17    |
 
+- Output: **dataset**
+
+| person_id | start_date  | end_date   | interval | start      | end        |
+|-----------|-------------|------------|----------|------------|------------|
+| 1         | 2020-01-01  | 2020-06-30 | first    | 2020-01-01 | 2020-02-29 |
+| 1         | 2020-01-01  | 2020-06-30 | second   | 2020-03-01 | 2020-06-30 |
+| 2         | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
+| 2         | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
 ```
 output_dataset <- CreatePersonTime(Dataset=”dataset”,
                                    Dataset_events=”dataset_events”,
