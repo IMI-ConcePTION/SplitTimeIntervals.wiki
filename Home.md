@@ -21,14 +21,17 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
     - start date of each intermediate interval
 
 ## Parameters
+
   - **dataset (str)**: name of the data.table input dataset
-  - **id (str)**: name of the variable containing the identifier of the record
+  - **id_SplitTimeIntervals (str)**: name of the variable containing the identifier of the record
   - **start_date (str)**: name of the variable containing the start date of record; the variable must be a date variable
   - **end_date (str)**: name of the variable containing the end date of record; the variable must be a date variable
+  - **id_vars (vector)**: a vector containing all the constant variables (excluding id_SplitTimeIntervals, start_date and end_date) 
   - **start_intervals (list of strings)**: list of variable names, each containing a date
   - **label_of_split_records (list of strings)**: list of labels that each new record will contain 
   - **labelvar (str)**: name of the variable containing the labels of the new records
   - **include_end (bool)**: (optional) default FALSE: if TRUE, the date of the 'start_interval' is included in the previous interval, instead of being inlcuded in the new one
+  - **include_NA_intervals (bool)**: (optional) default FALSE: if TRUE, the NA intervals are included 
 
 ##	Action
 - Reshape the original dataset 
