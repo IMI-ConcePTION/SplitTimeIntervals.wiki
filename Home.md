@@ -50,14 +50,7 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
 |1         | 34 |2020-01-01  |2020-06-30|   2020-03-01    |
 |2         | 26 |2015-03-05  |2018-07-02|   2017-04-17    |
 
-- Output: **DT_splitted**
 
-| person_id |age | start_date  | end_date   | interval | start      | end        |
-|-----------|----|-------------|------------|----------|------------|------------|
-| 1         | 34 | 2020-01-01  | 2020-06-30 | first    | 2020-01-01 | 2020-02-29 |
-| 1         | 34 | 2020-01-01  | 2020-06-30 | second   | 2020-03-01 | 2020-06-30 |
-| 2         | 26 | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
-| 2         | 26 | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
 ```
 DT_splitted <- SplitTimeIntervals(dataset = DT,
                                   id_SplitTimeIntervals = "person_id ",
@@ -68,7 +61,14 @@ DT_splitted <- SplitTimeIntervals(dataset = DT,
                                   label_of_split_records = c("first", "second"),
                                   labelvar = "interval")
 ```
+- Output: **DT_splitted**
 
+| person_id |age | start_date  | end_date   | interval | start      | end        |
+|-----------|----|-------------|------------|----------|------------|------------|
+| 1         | 34 | 2020-01-01  | 2020-06-30 | first    | 2020-01-01 | 2020-02-29 |
+| 1         | 34 | 2020-01-01  | 2020-06-30 | second   | 2020-03-01 | 2020-06-30 |
+| 2         | 26 | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
+| 2         | 26 | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
 ## Other examples
 
 See other examples in the code tab at 
