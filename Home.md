@@ -43,27 +43,27 @@ SplitTimeIntervals takes as input a dataset with a start date and an end date, a
 
 ## Example
 
-- Input: **dataset**
+- Input: **DT**
 
-|id | start_date | end_date |intermediate_date|
-|---|------------|----------|-----------------|
-|1  |2020-01-01  |2020-06-30|   2020-03-01    |
-|2  |2015-03-05  |2018-07-02|   2017-04-17    |
+|person_id |age | start_date | end_date |intermediate_date|
+|----------|----|------------|----------|-----------------|
+|1         | 34 |2020-01-01  |2020-06-30|   2020-03-01    |
+|2         | 26 |2015-03-05  |2018-07-02|   2017-04-17    |
 
-- Output: **dataset**
+- Output: **DT_splitted**
 
-| person_id | start_date  | end_date   | interval | start      | end        |
-|-----------|-------------|------------|----------|------------|------------|
-| 1         | 2020-01-01  | 2020-06-30 | first    | 2020-01-01 | 2020-02-29 |
-| 1         | 2020-01-01  | 2020-06-30 | second   | 2020-03-01 | 2020-06-30 |
-| 2         | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
-| 2         | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
+| person_id |age | start_date  | end_date   | interval | start      | end        |
+|-----------|----|-------------|------------|----------|------------|------------|
+| 1         | 34 | 2020-01-01  | 2020-06-30 | first    | 2020-01-01 | 2020-02-29 |
+| 1         | 34 | 2020-01-01  | 2020-06-30 | second   | 2020-03-01 | 2020-06-30 |
+| 2         | 26 | 2015-03-05  | 2018-07-02 | first    | 2015-03-05 | 2017-04-16 |
+| 2         | 26 | 2015-03-05  | 2018-07-02 | second   | 2017-04-17 | 2018-07-02 |
 ```
-DT_splitted <- SplitTimeIntervals(dataset = name_of_dataset,
-                                  id_SplitTimeIntervals = "person_identifier",
+DT_splitted <- SplitTimeIntervals(dataset = DT,
+                                  id_SplitTimeIntervals = "person_id ",
                                   start_date = "start_date",
                                   end_date = "end_date",
-                                  id_vars = c("age", "sex"),
+                                  id_vars = c("age"),
                                   start_intervals = list("intermediate_date") ,
                                   label_of_split_records = c("first", "second"),
                                   labelvar = "interval")
