@@ -7,7 +7,7 @@ SplitTimeIntervals is meant to be used in studies where the observation periods 
 ## Purpose
 SplitTimeIntervals takes as input a dataset with a start date and an end date, and multiple intervals in between. The outut is a dataset where each original record is split in as many records as the intermediate dates, plus one. 
 
-<img src="https://github.com/IMI-ConcePTION/SplitTimeIntervals/blob/document/doc/STI.PNG" width="700" height="120" >
+<img src="https://github.com/IMI-ConcePTION/SplitTimeIntervals/blob/document/doc/STI.PNG" width="700" height="135" >
 
 
 
